@@ -1,0 +1,89 @@
+<resources>
+    <string name="app_name">PomoStudy</string>
+
+    <!-- Títulos de pantallas -->
+    <string name="titulo_registro">Registrar asignatura</string>
+    <string name="titulo_asignaturas">Mis asignaturas</string>
+    <string name="titulo_detalle">Detalle de asignatura</string>
+    <string name="titulo_planificar">Planificar sesión</string>
+    <string name="titulo_resumen">Resumen de la sesión</string>
+
+    <!-- Inicio -->
+    <string name="inicio_titulo">Organiza tu tiempo de estudio</string>
+    <string name="inicio_subtitulo">Registra tus asignaturas, define metas y planifica sesiones con la técnica Pomodoro.</string>
+    <string name="btn_ir_registro">Registrar asignatura o proyecto</string>
+    <string name="btn_ir_asignaturas">Ver mis asignaturas</string>
+    <string name="btn_ir_planificar">Planificar sesión Pomodoro</string>
+
+    <!-- Menú -->
+    <string name="menu_registrar">Registrar asignatura</string>
+    <string name="menu_asignaturas">Mis asignaturas</string>
+    <string name="menu_planificar">Planificar sesión</string>
+
+    <!-- Formulario: registrar asignatura -->
+    <string name="label_nombre">Nombre</string>
+    <string name="hint_nombre">Ej. Aplicaciones Móviles</string>
+    <string name="label_tipo">Tipo</string>
+    <string name="label_prioridad">Prioridad</string>
+    <string name="rb_alta">Alta</string>
+    <string name="rb_media">Media</string>
+    <string name="rb_baja">Baja</string>
+    <string name="label_objetivo">Objetivo de estudio</string>
+    <string name="hint_objetivo">Ej. Terminar el Hito 1</string>
+    <string name="label_meta">Tiempo meta (minutos)</string>
+    <string name="hint_meta">Ej. 300</string>
+    <string name="cb_recordatorio">Recordarme estudiar esta asignatura</string>
+    <string name="btn_guardar">Guardar</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="msg_complete_nombre">Ingrese el nombre</string>
+    <string name="msg_complete_objetivo">Ingrese el objetivo de estudio</string>
+    <string name="msg_complete_meta">Ingrese el tiempo meta en minutos</string>
+    <string name="msg_meta_cero">El tiempo meta debe ser mayor a 0</string>
+    <string name="msg_asignatura_guardada">%1$s (%2$s, prioridad %3$s) guardada. Por ahora no se almacena.</string>
+
+    <string-array name="tipos_asignatura">
+        <item>Asignatura</item>
+        <item>Proyecto</item>
+    </string-array>
+
+    <!-- Lista -->
+    <string name="btn_nueva_asignatura">Nueva asignatura</string>
+    <string name="fmt_tipo_prioridad">%1$s · Prioridad %2$s</string>
+    <string name="fmt_meta_item">Meta: %1$d min</string>
+
+    <!-- Detalle -->
+    <string name="det_tipo">Tipo</string>
+    <string name="det_prioridad">Prioridad</string>
+    <string name="det_objetivo">Objetivo</string>
+    <string name="det_meta">Tiempo meta</string>
+    <string name="det_dedicado">Tiempo dedicado</string>
+    <string name="det_progreso">Progreso</string>
+    <string name="fmt_minutos">%1$d min</string>
+    <string name="fmt_progreso">%1$d%%</string>
+    <string name="btn_volver">Volver</string>
+    <string name="msg_no_encontrada">No se encontró la asignatura</string>
+
+    <!-- Formulario: planificar sesión -->
+    <string name="label_asignatura">Asignatura o proyecto</string>
+    <string name="label_tema">Tema de la sesión</string>
+    <string name="hint_tema">Ej. Diseñar el RecyclerView</string>
+    <string name="label_modo">Ciclo Pomodoro</string>
+    <string name="rb_clasico">Clásico (25 min estudio / 5 min descanso)</string>
+    <string name="rb_largo">Largo (50 min estudio / 10 min descanso)</string>
+    <string name="fmt_pomodoros">Cantidad de pomodoros: %1$d</string>
+    <string name="sw_sonido">Alarma al terminar cada ciclo</string>
+    <string name="btn_planificar">Planificar sesión</string>
+    <string name="msg_complete_tema">Ingrese el tema de la sesión</string>
+
+    <!-- Resumen -->
+    <string name="res_asignatura">Asignatura</string>
+    <string name="res_tema">Tema</string>
+    <string name="res_pomodoros">Pomodoros</string>
+    <string name="res_ciclo">Ciclo</string>
+    <string name="res_total">Tiempo total de estudio</string>
+    <string name="res_alarma">Alarma</string>
+    <string name="fmt_ciclo">%1$d min estudio / %2$d min descanso</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
+    <string name="btn_ir_inicio">Ir al inicio</string>
+</resources>

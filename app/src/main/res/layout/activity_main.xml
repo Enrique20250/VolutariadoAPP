@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/EstiloTitulo"
+                android:text="@string/inicio_titulo" />
+
+            <TextView
+                style="@style/EstiloValor"
+                android:layout_marginTop="8dp"
+                android:text="@string/inicio_subtitulo" />
+
+            <Button
+                android:id="@+id/btnIrRegistro"
+                style="@style/EstiloBoton"
+                android:layout_marginTop="28dp"
+                android:text="@string/btn_ir_registro" />
+
+            <Button
+                android:id="@+id/btnIrAsignaturas"
+                style="@style/EstiloBoton"
+                android:text="@string/btn_ir_asignaturas" />
+
+            <Button
+                android:id="@+id/btnIrPlanificar"
+                style="@style/EstiloBoton"
+                android:text="@string/btn_ir_planificar" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PomoStudy">
+
+        <activity
+            android:name=".controller.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".controller.RegistroAsignaturaActivity"
+            android:label="@string/titulo_registro"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.AsignaturasActivity"
+            android:label="@string/titulo_asignaturas"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.DetalleAsignaturaActivity"
+            android:label="@string/titulo_detalle"
+            android:parentActivityName=".controller.AsignaturasActivity" />
+
+        <activity
+            android:name=".controller.PlanificarSesionActivity"
+            android:label="@string/titulo_planificar"
+            android:parentActivityName=".controller.MainActivity" />
+
+        <activity
+            android:name=".controller.ResumenSesionActivity"
+            android:label="@string/titulo_resumen"
+            android:parentActivityName=".controller.PlanificarSesionActivity" />
+    </application>
+
+</manifest>

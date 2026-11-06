@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvDetNombre"
+                style="@style/EstiloTitulo" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/det_tipo" />
+
+            <TextView
+                android:id="@+id/tvDetTipo"
+                style="@style/EstiloValor" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/det_prioridad" />
+
+            <TextView
+                android:id="@+id/tvDetPrioridad"
+                style="@style/EstiloValor" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/det_objetivo" />
+
+            <TextView
+                android:id="@+id/tvDetObjetivo"
+                style="@style/EstiloValor" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/det_meta" />
+
+            <TextView
+                android:id="@+id/tvDetMeta"
+                style="@style/EstiloValor" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/det_dedicado" />
+
+            <TextView
+                android:id="@+id/tvDetDedicado"
+                style="@style/EstiloValor" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/det_progreso" />
+
+            <TextView
+                android:id="@+id/tvDetProgreso"
+                style="@style/EstiloValor"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/pbProgreso"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:max="100" />
+
+            <Button
+                android:id="@+id/btnVolver"
+                style="@style/EstiloBotonSecundario"
+                android:layout_marginTop="24dp"
+                android:text="@string/btn_volver" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

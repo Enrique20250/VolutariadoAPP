@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:layout_marginTop="0dp"
+                android:text="@string/label_nombre" />
+
+            <EditText
+                android:id="@+id/etNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_nombre"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_tipo" />
+
+            <Spinner
+                android:id="@+id/spTipo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_prioridad" />
+
+            <RadioGroup
+                android:id="@+id/rgPrioridad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbAlta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rb_alta" />
+
+                <RadioButton
+                    android:id="@+id/rbMedia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/rb_media" />
+
+                <RadioButton
+                    android:id="@+id/rbBaja"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rb_baja" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_objetivo" />
+
+            <EditText
+                android:id="@+id/etObjetivo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_objetivo"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_meta" />
+
+            <EditText
+                android:id="@+id/etMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_meta"
+                android:inputType="number"
+                android:maxLength="4" />
+
+            <CheckBox
+                android:id="@+id/cbRecordatorio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/cb_recordatorio" />
+
+            <Button
+                android:id="@+id/btnGuardar"
+                style="@style/EstiloBoton"
+                android:text="@string/btn_guardar" />
+
+            <Button
+                android:id="@+id/btnCancelar"
+                style="@style/EstiloBotonSecundario"
+                android:text="@string/btn_cancelar" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
