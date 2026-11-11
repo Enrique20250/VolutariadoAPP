@@ -1,0 +1,108 @@
+<resources>
+    <string name="app_name">PomoStudy</string>
+
+    <string name="titulo_registro">Registrar asignatura</string>
+    <string name="titulo_asignaturas">Mis asignaturas</string>
+    <string name="titulo_detalle">Detalle de asignatura</string>
+    <string name="titulo_objetivo">Definir objetivo</string>
+    <string name="titulo_objetivos">Mis objetivos</string>
+    <string name="titulo_planificar">Planificar sesión</string>
+    <string name="titulo_resumen">Resumen de la sesión</string>
+    <string name="titulo_sesiones">Mis sesiones</string>
+    <string name="titulo_registrar_tiempo">Registrar tiempo</string>
+
+    <string name="inicio_titulo">Organiza tu tiempo de estudio</string>
+    <string name="inicio_subtitulo">Registra tus asignaturas, define metas y planifica sesiones con la técnica Pomodoro.</string>
+    <string name="btn_ir_asignaturas">Mis asignaturas y proyectos</string>
+    <string name="btn_ir_objetivos">Mis objetivos y metas</string>
+    <string name="btn_ir_planificar">Planificar sesión Pomodoro</string>
+    <string name="btn_ir_sesiones">Mis sesiones y tiempo dedicado</string>
+
+    <string name="menu_asignaturas">Mis asignaturas</string>
+    <string name="menu_objetivos">Mis objetivos</string>
+    <string name="menu_planificar">Planificar sesión</string>
+    <string name="menu_sesiones">Mis sesiones</string>
+
+
+    <string name="btn_guardar">Guardar</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="btn_volver">Volver</string>
+    <string name="msg_no_encontrada">No se encontró el registro</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
+    <string name="fmt_minutos">%1$d min</string>
+
+    <string name="label_nombre">Nombre</string>
+    <string name="hint_nombre">Ej. Aplicaciones Móviles</string>
+    <string name="label_tipo">Tipo</string>
+    <string name="label_prioridad">Prioridad</string>
+    <string name="rb_alta">Alta</string>
+    <string name="rb_media">Media</string>
+    <string name="rb_baja">Baja</string>
+    <string name="cb_recordatorio">Recordarme estudiar esta asignatura</string>
+    <string name="msg_complete_nombre">Ingrese el nombre</string>
+    <string name="msg_asignatura_guardada">%1$s registrada correctamente</string>
+    <string-array name="tipos_asignatura">
+        <item>Asignatura</item>
+        <item>Proyecto</item>
+    </string-array>
+
+    <string name="btn_nueva_asignatura">Nueva asignatura</string>
+    <string name="fmt_tipo_prioridad">%1$s · Prioridad %2$s</string>
+    <string name="fmt_acumulado_item">Tiempo acumulado: %1$d min</string>
+    <string name="det_tipo">Tipo</string>
+    <string name="det_prioridad">Prioridad</string>
+    <string name="det_recordatorio">Recordatorio activado</string>
+    <string name="det_objetivos">Objetivos registrados</string>
+    <string name="det_acumulado">Tiempo acumulado</string>
+
+    <string name="label_asignatura">Asignatura o proyecto</string>
+    <string name="label_descripcion">Descripción del objetivo</string>
+    <string name="hint_descripcion">Ej. Terminar el Hito 2</string>
+    <string name="label_meta">Tiempo meta (minutos)</string>
+    <string name="hint_meta">Ej. 300</string>
+    <string name="msg_sin_asignaturas">Primero registre una asignatura</string>
+    <string name="msg_complete_descripcion">Ingrese la descripción del objetivo</string>
+    <string name="msg_complete_meta">Ingrese el tiempo meta en minutos</string>
+    <string name="msg_meta_invalida">Ingrese un número válido</string>
+    <string name="msg_meta_cero">El tiempo meta debe ser mayor a 0</string>
+    <string name="msg_objetivo_guardado">Objetivo registrado correctamente</string>
+    <string name="btn_nuevo_objetivo">Nuevo objetivo</string>
+    <string name="fmt_objetivo_de">Asignatura: %1$s</string>
+    <string name="fmt_progreso_objetivo">%1$d / %2$d min (%3$d%%)</string>
+
+    <string name="label_objetivo">Objetivo de estudio</string>
+    <string name="label_tema">Tema de la sesión</string>
+    <string name="hint_tema">Ej. Diseñar el RecyclerView</string>
+    <string name="label_modo">Ciclo Pomodoro</string>
+    <string name="rb_clasico">Clásico (25 min estudio / 5 min descanso)</string>
+    <string name="rb_largo">Largo (50 min estudio / 10 min descanso)</string>
+    <string name="fmt_pomodoros">Cantidad de pomodoros: %1$d</string>
+    <string name="sw_sonido">Alarma al terminar cada ciclo</string>
+    <string name="btn_planificar">Planificar sesión</string>
+    <string name="msg_complete_tema">Ingrese el tema de la sesión</string>
+    <string name="msg_sin_objetivos">Primero defina un objetivo</string>
+    <string name="res_asignatura">Asignatura</string>
+    <string name="res_objetivo">Objetivo</string>
+    <string name="res_tema">Tema</string>
+    <string name="res_pomodoros">Pomodoros</string>
+    <string name="res_ciclo">Ciclo</string>
+    <string name="res_total">Tiempo total de estudio</string>
+    <string name="res_alarma">Alarma</string>
+    <string name="fmt_ciclo">%1$d min estudio / %2$d min descanso</string>
+    <string name="btn_ir_inicio">Ir al inicio</string>
+
+    <string name="btn_nueva_sesion">Nueva sesión</string>
+    <string name="fmt_sesion_detalle">%1$d pomodoros · %2$d min estudio / %3$d min descanso</string>
+    <string name="estado_pendiente">Pendiente (toque para registrar el tiempo)</string>
+    <string name="fmt_estado_finalizada">Finalizada: %1$d min registrados</string>
+    <string name="msg_sesion_ya_finalizada">Esta sesión ya fue finalizada</string>
+    <string name="fmt_sesion_titulo">%1$s\nTema: %2$s</string>
+    <string name="label_minutos">Minutos dedicados</string>
+    <string name="hint_minutos">Ej. 50</string>
+    <string name="cb_completo">Terminé todos los pomodoros planificados</string>
+    <string name="btn_registrar_tiempo">Registrar tiempo</string>
+    <string name="msg_complete_minutos">Ingrese los minutos dedicados</string>
+    <string name="msg_minutos_cero">Los minutos deben ser mayores a 0</string>
+    <string name="msg_tiempo_registrado">%1$d min registrados en %2$s</string>
+</resources>

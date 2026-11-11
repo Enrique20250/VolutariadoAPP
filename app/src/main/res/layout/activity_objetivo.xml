@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+        android:layout_marginTop="0dp"
+                android:text="@string/label_asignatura" />
+            <Spinner
+                android:id="@+id/spAsignatura"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_descripcion" />
+            <EditText
+                android:id="@+id/etDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_descripcion"
+                android:inputType="textCapSentences" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_meta" />
+            <EditText
+                android:id="@+id/etMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_meta"
+                android:inputType="number"
+                android:maxLength="4" />
+            <Button
+                android:id="@+id/btnGuardar"
+                style="@style/EstiloBoton"
+                android:layout_marginTop="20dp"
+                android:text="@string/btn_guardar" />
+            <Button
+                android:id="@+id/btnCancelar"
+                style="@style/EstiloBotonSecundario"
+                android:text="@string/btn_cancelar" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

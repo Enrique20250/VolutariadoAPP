@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+        android:layout_marginTop="0dp"
+                android:text="@string/label_objetivo" />
+            <Spinner
+                android:id="@+id/spObjetivo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_tema" />
+            <EditText
+                android:id="@+id/etTema"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_tema"
+                android:inputType="textCapSentences" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_modo" />
+            <RadioGroup
+                android:id="@+id/rgModo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbClasico"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/rb_clasico" />
+
+                <RadioButton
+                    android:id="@+id/rbLargo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rb_largo" />
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/tvPomodoros"
+                style="@style/EstiloEtiqueta" />
+
+            <SeekBar
+                android:id="@+id/sbPomodoros"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="7" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swSonido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/sw_sonido" />
+            <Button
+                android:id="@+id/btnPlanificar"
+                style="@style/EstiloBoton"
+                android:layout_marginTop="20dp"
+                android:text="@string/btn_planificar" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

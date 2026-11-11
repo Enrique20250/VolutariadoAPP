@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+        android:layout_marginTop="0dp"
+                android:text="@string/res_asignatura" />
+            <TextView
+                android:id="@+id/tvResAsignatura"
+                style="@style/EstiloValor" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/res_objetivo" />
+            <TextView
+                android:id="@+id/tvResObjetivo"
+                style="@style/EstiloValor" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/res_tema" />
+            <TextView
+                android:id="@+id/tvResTema"
+                style="@style/EstiloValor" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/res_pomodoros" />
+            <TextView
+                android:id="@+id/tvResPomodoros"
+                style="@style/EstiloValor" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/res_ciclo" />
+            <TextView
+                android:id="@+id/tvResCiclo"
+                style="@style/EstiloValor" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/res_total" />
+            <TextView
+                android:id="@+id/tvResTotal"
+                style="@style/EstiloValor"
+                android:textStyle="bold" />
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/res_alarma" />
+            <TextView
+                android:id="@+id/tvResAlarma"
+                style="@style/EstiloValor" />
+            <Button
+                android:id="@+id/btnVolverResumen"
+                style="@style/EstiloBotonSecundario"
+                android:layout_marginTop="24dp"
+                android:text="@string/btn_volver" />
+            <Button
+                android:id="@+id/btnIrInicio"
+                style="@style/EstiloBoton"
+                android:text="@string/btn_ir_inicio" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

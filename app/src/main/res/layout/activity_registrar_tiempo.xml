@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <include layout="@layout/toolbar" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvInfoSesion"
+                style="@style/EstiloValor"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/EstiloEtiqueta"
+                android:text="@string/label_minutos" />
+
+            <EditText
+                android:id="@+id/etMinutos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_minutos"
+                android:inputType="number"
+                android:maxLength="4" />
+
+            <CheckBox
+                android:id="@+id/cbCompleto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/cb_completo" />
+
+            <Button
+                android:id="@+id/btnRegistrar"
+                style="@style/EstiloBoton"
+                android:layout_marginTop="20dp"
+                android:text="@string/btn_registrar_tiempo" />
+
+            <Button
+                android:id="@+id/btnCancelar"
+                style="@style/EstiloBotonSecundario"
+                android:text="@string/btn_cancelar" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
