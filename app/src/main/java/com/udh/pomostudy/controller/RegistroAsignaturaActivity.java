@@ -1,4 +1,5 @@
 package com.udh.pomostudy.controller;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -11,9 +12,11 @@ import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import android.content.ContentValues;
+import android.database.sqlite.SQLiteDatabase;
 import com.udh.pomostudy.R;
-import com.udh.pomostudy.model.Asignatura;
-import com.udh.pomostudy.model.DatosApp;
+import com.udh.pomostudy.database.DatabaseHelper;
+
 public class RegistroAsignaturaActivity extends AppCompatActivity {
     EditText etNombre;
     Spinner spTipo;
@@ -48,7 +51,6 @@ public class RegistroAsignaturaActivity extends AppCompatActivity {
                 String nombre = etNombre.getText().toString();
                 String tipo = spTipo.getSelectedItem().toString();
                 boolean recordatorio = cbRecordatorio.isChecked();
-
                 if (nombre.isEmpty()) {
                     Toast.makeText(
                             RegistroAsignaturaActivity.this,
@@ -68,21 +70,39 @@ public class RegistroAsignaturaActivity extends AppCompatActivity {
                 RadioButton rbElegido =
                         findViewById(rgPrioridad.getCheckedRadioButtonId());
                 String prioridad = rbElegido.getText().toString();
-                Asignatura nueva = new Asignatura(
-                        DatosApp.asignaturas.size(),
-                        nombre,
-                        tipo,
-                        prioridad,
-                        recordatorio
+                DatabaseHelper helper = new DatabaseHelper(
+                        RegistroAsignaturaActivity.this
                 );
-                DatosApp.asignaturas.add(nueva);
-                Toast.makeText(
-                        RegistroAsignaturaActivity.this,
-                        getString(R.string.msg_asignatura_guardada, nombre),
-                        Toast.LENGTH_SHORT
-                ).show();
+                SQLiteDatabase db = helper.getWritableDatabase();
 
-                finish();
+                ContentValues valores = new ContentValues();
+                valores.put("nombre", nombre);
+                valores.put("tipo", tipo);
+                valores.put("prioridad", prioridad);
+                valores.put("recordatorio", recordatorio ? 1 : 0);
+                valores.put("minutos_acumulados", 0);
+
+                long resultado = db.insert(
+                        "asignaturas",
+                        null,
+                        valores
+                );
+                db.close();
+                if (resultado != -1) {
+                    Toast.makeText(
+                            RegistroAsignaturaActivity.this,
+                            getString(R.string.msg_asignatura_guardada, nombre),
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                    finish();
+                } else {
+                    Toast.makeText(
+                            RegistroAsignaturaActivity.this,
+                            "No se pudo guardar la asignatura",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
             }
         });
         btnCancelar.setOnClickListener(new View.OnClickListener() {
