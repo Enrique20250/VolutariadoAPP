@@ -1,4 +1,5 @@
 package com.udh.pomostudy.model;
+
 public class SesionPomodoro {
     private final int id;
     private final Objetivo objetivo;
@@ -20,6 +21,22 @@ public class SesionPomodoro {
         this.descansoMin = descansoMin;
         this.sonido = sonido;
         this.finalizada = false;
+        this.completa = false;
+        this.minutosReales = 0;
+    }
+    public SesionPomodoro(int id, Objetivo objetivo, String tema, int pomodoros,
+                          int trabajoMin, int descansoMin, boolean sonido,
+                          boolean finalizada, boolean completa, int minutosReales) {
+        this.id = id;
+        this.objetivo = objetivo;
+        this.tema = tema;
+        this.pomodoros = pomodoros;
+        this.trabajoMin = trabajoMin;
+        this.descansoMin = descansoMin;
+        this.sonido = sonido;
+        this.finalizada = finalizada;
+        this.completa = completa;
+        this.minutosReales = minutosReales;
     }
     public int getId() { return id; }
     public Objetivo getObjetivo() { return objetivo; }
