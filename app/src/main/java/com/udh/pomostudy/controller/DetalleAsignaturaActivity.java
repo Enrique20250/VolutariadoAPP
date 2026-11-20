@@ -12,7 +12,6 @@ import androidx.appcompat.widget.Toolbar;
 import com.udh.pomostudy.R;
 import com.udh.pomostudy.database.DatabaseHelper;
 import com.udh.pomostudy.model.Asignatura;
-import com.udh.pomostudy.model.DatosApp;
 
 public class DetalleAsignaturaActivity extends AppCompatActivity {
     @Override
@@ -60,21 +59,29 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
                     prioridad,
                     recordatorio
             );
-
             a.sumarMinutos(minutos);
         }
         cursor.close();
-        db.close();
         if (a == null) {
+            db.close();
             Toast.makeText(
                     this,
                     R.string.msg_no_encontrada,
                     Toast.LENGTH_SHORT
             ).show();
-
             finish();
             return;
         }
+        Cursor cursorObjetivos = db.rawQuery(
+                "SELECT COUNT(*) FROM objetivos WHERE id_asignatura = ?",
+                new String[]{String.valueOf(id)}
+        );
+        int cantidadObjetivos = 0;
+        if (cursorObjetivos.moveToFirst()) {
+            cantidadObjetivos = cursorObjetivos.getInt(0);
+        }
+        cursorObjetivos.close();
+        db.close();
         tvDetNombre.setText(a.getNombre());
         tvDetTipo.setText(a.getTipo());
         tvDetPrioridad.setText(a.getPrioridad());
@@ -84,7 +91,7 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
             tvDetRecordatorio.setText(R.string.no);
         }
         tvDetObjetivos.setText(
-                String.valueOf(DatosApp.contarObjetivos(a))
+                String.valueOf(cantidadObjetivos)
         );
         tvDetAcumulado.setText(getString(
                 R.string.fmt_minutos,
