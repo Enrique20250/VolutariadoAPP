@@ -34,4 +34,20 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:max="100" />
+
+    <Button
+        android:id="@+id/btnEditarObjetivo"
+        style="@style/EstiloBoton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Editar objetivo" />
+
+    <Button
+        android:id="@+id/btnEliminarObjetivo"
+        style="@style/EstiloBotonSecundario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Eliminar objetivo" />
+
 </LinearLayout>
