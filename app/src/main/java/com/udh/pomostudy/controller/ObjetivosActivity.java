@@ -48,11 +48,15 @@ public class ObjetivosActivity extends AppCompatActivity {
         DatabaseHelper helper = new DatabaseHelper(this);
         SQLiteDatabase db = helper.getReadableDatabase();
         Cursor cursor = db.rawQuery(
-                "SELECT objetivos.id, objetivos.descripcion, " +
+                "SELECT objetivos.id, " +
+                        "objetivos.descripcion, " +
                         "objetivos.meta_minutos, " +
+                        "objetivos.minutos_dedicados, " +
                         "asignaturas.id AS id_asignatura, " +
-                        "asignaturas.nombre, asignaturas.tipo, " +
-                        "asignaturas.prioridad, asignaturas.recordatorio, " +
+                        "asignaturas.nombre, " +
+                        "asignaturas.tipo, " +
+                        "asignaturas.prioridad, " +
+                        "asignaturas.recordatorio, " +
                         "asignaturas.minutos_acumulados " +
                         "FROM objetivos " +
                         "INNER JOIN asignaturas " +
@@ -69,6 +73,9 @@ public class ObjetivosActivity extends AppCompatActivity {
             int metaMinutos = cursor.getInt(
                     cursor.getColumnIndexOrThrow("meta_minutos")
             );
+            int minutosDedicados = cursor.getInt(
+                    cursor.getColumnIndexOrThrow("minutos_dedicados")
+            );
             int idAsignatura = cursor.getInt(
                     cursor.getColumnIndexOrThrow("id_asignatura")
             );
@@ -84,7 +91,7 @@ public class ObjetivosActivity extends AppCompatActivity {
             boolean recordatorio = cursor.getInt(
                     cursor.getColumnIndexOrThrow("recordatorio")
             ) == 1;
-            int minutos = cursor.getInt(
+            int minutosAcumulados = cursor.getInt(
                     cursor.getColumnIndexOrThrow("minutos_acumulados")
             );
             Asignatura asignatura = new Asignatura(
@@ -94,12 +101,14 @@ public class ObjetivosActivity extends AppCompatActivity {
                     prioridad,
                     recordatorio
             );
-            asignatura.sumarMinutos(minutos);
+            asignatura.sumarMinutos(minutosAcumulados);
+
             Objetivo objetivo = new Objetivo(
                     idObjetivo,
                     asignatura,
                     descripcion,
-                    metaMinutos
+                    metaMinutos,
+                    minutosDedicados
             );
             listaObjetivos.add(objetivo);
         }
