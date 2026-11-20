@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <include layout="@layout/toolbar" />
+
+        <TextView
+            style="@style/EstiloTitulo"
+            android:layout_marginTop="20dp"
+            android:text="Reporte semanal de productividad" />
+
+        <TextView
+            android:id="@+id/tvSemana"
+            style="@style/EstiloValor"
+            android:layout_marginTop="12dp"
+            android:text="Resumen de esta semana" />
+
+        <TextView
+            style="@style/EstiloTitulo"
+            android:layout_marginTop="24dp"
+            android:text="Tiempo total estudiado" />
+
+        <TextView
+            android:id="@+id/tvTiempoTotal"
+            style="@style/EstiloValor"
+            android:layout_marginTop="8dp"
+            android:text="0 minutos" />
+
+        <TextView
+            style="@style/EstiloTitulo"
+            android:layout_marginTop="24dp"
+            android:text="Sesiones finalizadas" />
+
+        <TextView
+            android:id="@+id/tvSesionesFinalizadas"
+            style="@style/EstiloValor"
+            android:layout_marginTop="8dp"
+            android:text="0" />
+
+        <TextView
+            style="@style/EstiloTitulo"
+            android:layout_marginTop="24dp"
+            android:text="Tiempo por asignatura" />
+
+        <LinearLayout
+            android:id="@+id/contenedorAsignaturas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+</ScrollView>

@@ -27,7 +27,6 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
     DatabaseHelper databaseHelper;
     int idObjetivo;
     int idAsignatura;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -49,7 +48,6 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
                     R.string.msg_no_encontrada,
                     Toast.LENGTH_SHORT
             ).show();
-
             finish();
             return;
         }
@@ -180,7 +178,6 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
             boolean completa
     ) {
         SQLiteDatabase db = databaseHelper.getWritableDatabase();
-
         Cursor cursor = db.rawQuery(
                 "SELECT finalizada FROM sesiones WHERE id = ?",
                 new String[]{String.valueOf(sesion.getId())}
@@ -212,11 +209,9 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
                     "id = ?",
                     new String[]{String.valueOf(sesion.getId())}
             );
-            ContentValues valoresObjetivo = new ContentValues();
-
-            valoresObjetivo.put(
-                    "minutos_dedicados",
-                    minutosReales
+            db.execSQL(
+                    "UPDATE sesiones SET fecha = CURRENT_TIMESTAMP WHERE id = ?",
+                    new Object[]{sesion.getId()}
             );
             db.execSQL(
                     "UPDATE objetivos " +
@@ -236,9 +231,7 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
                             idAsignatura
                     }
             );
-
             db.setTransactionSuccessful();
-
         } finally {
             db.endTransaction();
             db.close();

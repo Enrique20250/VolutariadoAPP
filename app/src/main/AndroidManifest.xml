@@ -4,8 +4,8 @@
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PomoStudy">
 
@@ -16,54 +16,50 @@
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".controller.AsignaturasActivity"
             android:label="@string/titulo_asignaturas"
             android:parentActivityName=".controller.MainActivity" />
-
         <activity
             android:name=".controller.RegistroAsignaturaActivity"
             android:label="@string/titulo_registro"
             android:parentActivityName=".controller.AsignaturasActivity" />
-
         <activity
             android:name=".controller.DetalleAsignaturaActivity"
             android:label="@string/titulo_detalle"
             android:parentActivityName=".controller.AsignaturasActivity" />
-
         <activity
             android:name=".controller.ObjetivosActivity"
             android:label="@string/titulo_objetivos"
             android:parentActivityName=".controller.MainActivity" />
-
         <activity
             android:name=".controller.ObjetivoActivity"
             android:label="@string/titulo_objetivo"
             android:parentActivityName=".controller.ObjetivosActivity" />
-
         <activity
             android:name=".controller.PlanificarSesionActivity"
             android:label="@string/titulo_planificar"
             android:parentActivityName=".controller.MainActivity" />
-
         <activity
             android:name=".controller.ResumenSesionActivity"
             android:label="@string/titulo_resumen"
             android:parentActivityName=".controller.PlanificarSesionActivity" />
-
         <activity
             android:name=".controller.SesionesActivity"
             android:label="@string/titulo_sesiones"
             android:parentActivityName=".controller.MainActivity" />
-
         <activity
             android:name=".controller.RegistrarTiempoActivity"
             android:label="@string/titulo_registrar_tiempo"
             android:parentActivityName=".controller.SesionesActivity" />
+        <activity
+            android:name=".controller.ReportesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

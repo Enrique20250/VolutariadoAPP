@@ -1,4 +1,5 @@
 package com.udh.pomostudy.controller;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -8,8 +9,10 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import com.udh.pomostudy.R;
+
 public class MainActivity extends AppCompatActivity {
-    Button btnIrAsignaturas, btnIrObjetivos, btnIrPlanificar, btnIrSesiones;
+    Button btnIrAsignaturas, btnIrObjetivos, btnIrPlanificar,
+            btnIrSesiones, btnIrReportes;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -20,6 +23,7 @@ public class MainActivity extends AppCompatActivity {
         btnIrObjetivos = findViewById(R.id.btnIrObjetivos);
         btnIrPlanificar = findViewById(R.id.btnIrPlanificar);
         btnIrSesiones = findViewById(R.id.btnIrSesiones);
+        btnIrReportes = findViewById(R.id.btnIrReportes);
         btnIrAsignaturas.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -42,6 +46,12 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(MainActivity.this, SesionesActivity.class));
+            }
+        });
+        btnIrReportes.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, ReportesActivity.class));
             }
         });
     }

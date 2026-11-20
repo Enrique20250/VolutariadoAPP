@@ -31,18 +31,27 @@
                 style="@style/EstiloBoton"
                 android:layout_marginTop="28dp"
                 android:text="@string/btn_ir_asignaturas" />
+
             <Button
                 android:id="@+id/btnIrObjetivos"
                 style="@style/EstiloBoton"
                 android:text="@string/btn_ir_objetivos" />
+
             <Button
                 android:id="@+id/btnIrPlanificar"
                 style="@style/EstiloBoton"
                 android:text="@string/btn_ir_planificar" />
+
             <Button
                 android:id="@+id/btnIrSesiones"
                 style="@style/EstiloBoton"
                 android:text="@string/btn_ir_sesiones" />
+
+            <Button
+                android:id="@+id/btnIrReportes"
+                style="@style/EstiloBoton"
+                android:text="REPORTES SEMANALES" />
+
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
