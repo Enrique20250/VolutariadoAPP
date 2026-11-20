@@ -69,11 +69,16 @@
                 android:text="EDITAR ASIGNATURA" />
 
             <Button
+                android:id="@+id/btnEliminar"
+                style="@style/EstiloBotonSecundario"
+                android:layout_marginTop="12dp"
+                android:text="ELIMINAR ASIGNATURA" />
+
+            <Button
                 android:id="@+id/btnVolver"
                 style="@style/EstiloBotonSecundario"
                 android:layout_marginTop="16dp"
                 android:text="@string/btn_volver" />
-
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
