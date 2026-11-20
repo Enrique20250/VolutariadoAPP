@@ -34,4 +34,15 @@
         android:textColor="@color/primario"
         android:textStyle="bold" />
 
+    <Button
+        android:id="@+id/btnEditarSesion"
+        style="@style/EstiloBoton"
+        android:layout_marginTop="10dp"
+        android:text="Editar sesión" />
+
+    <Button
+        android:id="@+id/btnEliminarSesion"
+        style="@style/EstiloBotonSecundario"
+        android:text="Eliminar sesión" />
+
 </LinearLayout>
