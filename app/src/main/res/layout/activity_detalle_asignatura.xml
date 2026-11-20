@@ -20,42 +20,60 @@
             <TextView
                 android:id="@+id/tvDetNombre"
                 style="@style/EstiloTitulo" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/det_tipo" />
+
             <TextView
                 android:id="@+id/tvDetTipo"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/det_prioridad" />
+
             <TextView
                 android:id="@+id/tvDetPrioridad"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/det_recordatorio" />
+
             <TextView
                 android:id="@+id/tvDetRecordatorio"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/det_objetivos" />
+
             <TextView
                 android:id="@+id/tvDetObjetivos"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/det_acumulado" />
+
             <TextView
                 android:id="@+id/tvDetAcumulado"
                 style="@style/EstiloValor"
                 android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnEditar"
+                style="@style/EstiloBoton"
+                android:layout_marginTop="24dp"
+                android:text="EDITAR ASIGNATURA" />
+
             <Button
                 android:id="@+id/btnVolver"
                 style="@style/EstiloBotonSecundario"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/btn_volver" />
+
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
