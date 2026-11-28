@@ -3,10 +3,8 @@ package com.udh.pomostudy.controller;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 import android.graphics.Color;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -33,25 +31,30 @@ public class ReportesActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_reportes);
+
         ViewCompat.setOnApplyWindowInsetsListener(
                 findViewById(R.id.main),
                 (v, insets) -> {
                     Insets systemBars = insets.getInsets(
                             WindowInsetsCompat.Type.systemBars()
                     );
+
                     v.setPadding(
                             systemBars.left,
                             systemBars.top,
                             systemBars.right,
                             systemBars.bottom
                     );
+
                     return insets;
                 }
         );
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle("Reportes semanales");
+            getSupportActionBar().setTitle(
+                    getString(R.string.toolbar_reportes)
+            );
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
         tvSemana = findViewById(R.id.tvSemana);
@@ -76,8 +79,11 @@ public class ReportesActivity extends AppCompatActivity {
                 new Locale("es", "PE")
         );
         tvSemana.setText(
-                "Semana del " + formato.format(lunes.getTime())
-                        + " al " + formato.format(domingo.getTime())
+                getString(
+                        R.string.fmt_semana,
+                        formato.format(lunes.getTime()),
+                        formato.format(domingo.getTime())
+                )
         );
     }
     private void cargarReporte() {
@@ -105,9 +111,7 @@ public class ReportesActivity extends AppCompatActivity {
             );
         }
         cursor.close();
-
         cargarTiempoPorAsignatura(db, condicionSemana);
-
         db.close();
     }
     private void cargarTiempoPorAsignatura(
@@ -135,7 +139,11 @@ public class ReportesActivity extends AppCompatActivity {
                 int minutos = cursor.getInt(1);
                 TextView tvAsignatura = new TextView(this);
                 tvAsignatura.setText(
-                        nombre + ": " + formatearMinutos(minutos)
+                        getString(
+                                R.string.fmt_tiempo_asignatura,
+                                nombre,
+                                formatearMinutos(minutos)
+                        )
                 );
                 tvAsignatura.setTextSize(16);
                 tvAsignatura.setTextColor(Color.DKGRAY);
@@ -145,7 +153,7 @@ public class ReportesActivity extends AppCompatActivity {
         } else {
             TextView tvVacio = new TextView(this);
             tvVacio.setText(
-                    "Todavía no hay tiempo registrado esta semana."
+                    getString(R.string.msg_sin_tiempo_semanal)
             );
             tvVacio.setTextSize(14);
             tvVacio.setTextColor(Color.GRAY);
@@ -156,14 +164,23 @@ public class ReportesActivity extends AppCompatActivity {
     private String formatearMinutos(int minutos) {
         int horas = minutos / 60;
         int minutosRestantes = minutos % 60;
-
         if (horas == 0) {
-            return minutosRestantes + " minutos";
+            return getString(
+                    R.string.fmt_minutos_solo,
+                    minutosRestantes
+            );
         }
         if (minutosRestantes == 0) {
-            return horas + " horas";
+            return getString(
+                    R.string.fmt_horas_solo,
+                    horas
+            );
         }
-        return horas + " horas y " + minutosRestantes + " minutos";
+        return getString(
+                R.string.fmt_horas_minutos,
+                horas,
+                minutosRestantes
+        );
     }
     @Override
     public boolean onSupportNavigateUp() {

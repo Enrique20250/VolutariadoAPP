@@ -23,7 +23,6 @@
     <string name="menu_planificar">Planificar sesión</string>
     <string name="menu_sesiones">Mis sesiones</string>
 
-
     <string name="btn_guardar">Guardar</string>
     <string name="btn_cancelar">Cancelar</string>
     <string name="btn_volver">Volver</string>
@@ -105,4 +104,18 @@
     <string name="msg_complete_minutos">Ingrese los minutos dedicados</string>
     <string name="msg_minutos_cero">Los minutos deben ser mayores a 0</string>
     <string name="msg_tiempo_registrado">%1$d min registrados en %2$s</string>
+
+    <string name="titulo_reportes">Reporte semanal de productividad</string>
+    <string name="toolbar_reportes">Reportes semanales</string>
+    <string name="resumen_semana">Resumen de esta semana</string>
+    <string name="tiempo_total">Tiempo total estudiado</string>
+    <string name="sesiones_finalizadas">Sesiones finalizadas</string>
+    <string name="tiempo_por_asignatura">Tiempo por asignatura</string>
+    <string name="tiempo_cero">0 minutos</string>
+    <string name="msg_sin_tiempo_semanal">Todavía no hay tiempo registrado esta semana.</string>
+    <string name="fmt_semana">Semana del %1$s al %2$s</string>
+    <string name="fmt_minutos_solo">%1$d minutos</string>
+    <string name="fmt_horas_solo">%1$d horas</string>
+    <string name="fmt_horas_minutos">%1$d horas y %2$d minutos</string>
+    <string name="fmt_tiempo_asignatura">%1$s: %2$s</string>
 </resources>
