@@ -4,9 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-
     <include layout="@layout/toolbar" />
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -19,57 +17,116 @@
 
             <TextView
                 style="@style/EstiloEtiqueta"
-        android:layout_marginTop="0dp"
                 android:text="@string/res_asignatura" />
+
             <TextView
                 android:id="@+id/tvResAsignatura"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/res_objetivo" />
+
             <TextView
                 android:id="@+id/tvResObjetivo"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/res_tema" />
+
             <TextView
                 android:id="@+id/tvResTema"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/res_pomodoros" />
+
             <TextView
                 android:id="@+id/tvResPomodoros"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/res_ciclo" />
+
             <TextView
                 android:id="@+id/tvResCiclo"
                 style="@style/EstiloValor" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/res_total" />
+
             <TextView
                 android:id="@+id/tvResTotal"
                 style="@style/EstiloValor"
                 android:textStyle="bold" />
+
             <TextView
                 style="@style/EstiloEtiqueta"
                 android:text="@string/res_alarma" />
+
             <TextView
                 android:id="@+id/tvResAlarma"
                 style="@style/EstiloValor" />
+
+            <TextView
+                style="@style/EstiloTitulo"
+                android:layout_marginTop="28dp"
+                android:text="Temporizador Pomodoro" />
+
+            <TextView
+                android:id="@+id/tvEstadoTemporizador"
+                style="@style/EstiloEtiqueta"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="Listo para comenzar" />
+
+            <TextView
+                android:id="@+id/tvTiempoRestante"
+                style="@style/EstiloTitulo"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="25:00"
+                android:textSize="48sp" />
+
+            <TextView
+                android:id="@+id/tvProgresoPomodoros"
+                style="@style/EstiloValor"
+                android:gravity="center"
+                android:text="Pomodoro 1 de 1" />
+
+            <Button
+                android:id="@+id/btnIniciar"
+                style="@style/EstiloBoton"
+                android:layout_marginTop="20dp"
+                android:text="Iniciar" />
+
+            <Button
+                android:id="@+id/btnPausar"
+                style="@style/EstiloBotonSecundario"
+                android:text="Pausar"
+                android:enabled="false" />
+
+            <Button
+                android:id="@+id/btnFinalizar"
+                style="@style/EstiloBotonSecundario"
+                android:text="Finalizar sesión"
+                android:enabled="false" />
+
             <Button
                 android:id="@+id/btnVolverResumen"
                 style="@style/EstiloBotonSecundario"
                 android:layout_marginTop="24dp"
                 android:text="@string/btn_volver" />
+
             <Button
                 android:id="@+id/btnIrInicio"
                 style="@style/EstiloBoton"
                 android:text="@string/btn_ir_inicio" />
+
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

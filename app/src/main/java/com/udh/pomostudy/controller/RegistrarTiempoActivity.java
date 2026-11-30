@@ -41,6 +41,10 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
         btnCancelar = findViewById(R.id.btnCancelar);
         databaseHelper = new DatabaseHelper(this);
         int id = getIntent().getIntExtra("idSesion", -1);
+        int minutosTemporizador = getIntent().getIntExtra(
+                "minutosTemporizador",
+                -1
+        );
         cargarSesion(id);
         if (sesion == null) {
             Toast.makeText(
@@ -48,6 +52,7 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
                     R.string.msg_no_encontrada,
                     Toast.LENGTH_SHORT
             ).show();
+
             finish();
             return;
         }
@@ -58,9 +63,14 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
                         sesion.getTema()
                 )
         );
-        etMinutos.setText(
-                String.valueOf(sesion.getMinutosPlanificados())
-        );
+        if (minutosTemporizador > 0) {
+            etMinutos.setText(String.valueOf(minutosTemporizador));
+            cbCompleto.setChecked(true);
+        } else {
+            etMinutos.setText(
+                    String.valueOf(sesion.getMinutosPlanificados())
+            );
+        }
         btnRegistrar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -248,7 +258,6 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
                 ),
                 Toast.LENGTH_SHORT
         ).show();
-
         finish();
     }
     @Override
