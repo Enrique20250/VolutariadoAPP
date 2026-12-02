@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "PomoStudy.db";
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 4;
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
@@ -24,7 +24,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "prioridad TEXT, " +
                 "recordatorio INTEGER, " +
                 "minutos_acumulados INTEGER DEFAULT 0)");
-
         db.execSQL("CREATE TABLE objetivos (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "id_asignatura INTEGER NOT NULL, " +
@@ -32,8 +31,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "meta_minutos INTEGER NOT NULL, " +
                 "minutos_dedicados INTEGER DEFAULT 0, " +
                 "FOREIGN KEY (id_asignatura) REFERENCES asignaturas(id))");
-
         crearTablaSesiones(db);
+        crearIndices(db);
     }
     private void crearTablaSesiones(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE sesiones (" +
@@ -50,6 +49,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "fecha TEXT DEFAULT CURRENT_TIMESTAMP, " +
                 "FOREIGN KEY (id_objetivo) REFERENCES objetivos(id))");
     }
+    private void crearIndices(SQLiteDatabase db) {
+        db.execSQL(
+                "CREATE INDEX IF NOT EXISTS idx_objetivos_asignatura " +
+                        "ON objetivos(id_asignatura)"
+        );
+        db.execSQL(
+                "CREATE INDEX IF NOT EXISTS idx_sesiones_objetivo " +
+                        "ON sesiones(id_objetivo)"
+        );
+    }
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         if (oldVersion < 2) {
@@ -63,6 +72,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         if (oldVersion < 3) {
             crearTablaSesiones(db);
+        }
+        if (oldVersion < 4) {
+            crearIndices(db);
         }
     }
 }
