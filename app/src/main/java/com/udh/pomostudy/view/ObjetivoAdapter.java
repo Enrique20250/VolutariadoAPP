@@ -103,15 +103,34 @@ public class ObjetivoAdapter
     private void eliminarObjetivo(Context contexto, Objetivo objetivo) {
         DatabaseHelper helper = new DatabaseHelper(contexto);
         SQLiteDatabase db = helper.getWritableDatabase();
-        Cursor cursor = db.rawQuery(
-                "SELECT COUNT(*) FROM sesiones WHERE id_objetivo = ?",
-                new String[]{String.valueOf(objetivo.getId())}
-        );
-        cursor.moveToFirst();
-        int cantidadSesiones = cursor.getInt(0);
-        cursor.close();
-        if (cantidadSesiones > 0) {
+        boolean tieneSesiones = false;
+        int resultado = 0;
+        db.beginTransaction();
+        try {
+            Cursor cursor = db.rawQuery(
+                    "SELECT COUNT(*) FROM sesiones WHERE id_objetivo = ?",
+                    new String[]{String.valueOf(objetivo.getId())}
+            );
+            if (cursor.moveToFirst()) {
+                tieneSesiones = cursor.getInt(0) > 0;
+            }
+            cursor.close();
+            if (!tieneSesiones) {
+                resultado = db.delete(
+                        "objetivos",
+                        "id = ?",
+                        new String[]{String.valueOf(objetivo.getId())}
+                );
+
+                if (resultado > 0) {
+                    db.setTransactionSuccessful();
+                }
+            }
+        } finally {
+            db.endTransaction();
             db.close();
+        }
+        if (tieneSesiones) {
             Toast.makeText(
                     contexto,
                     "No se puede eliminar: el objetivo tiene sesiones registradas",
@@ -119,14 +138,9 @@ public class ObjetivoAdapter
             ).show();
             return;
         }
-        int resultado = db.delete(
-                "objetivos",
-                "id = ?",
-                new String[]{String.valueOf(objetivo.getId())}
-        );
-        db.close();
         if (resultado > 0) {
             int posicion = lista.indexOf(objetivo);
+
             if (posicion != -1) {
                 lista.remove(posicion);
                 notifyItemRemoved(posicion);
