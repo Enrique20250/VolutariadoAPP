@@ -3,11 +3,17 @@ package com.udh.pomostudy.database;
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "PomoStudy.db";
     private static final int DATABASE_VERSION = 3;
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
     }
     @Override
     public void onCreate(SQLiteDatabase db) {
@@ -18,6 +24,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "prioridad TEXT, " +
                 "recordatorio INTEGER, " +
                 "minutos_acumulados INTEGER DEFAULT 0)");
+
         db.execSQL("CREATE TABLE objetivos (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "id_asignatura INTEGER NOT NULL, " +
