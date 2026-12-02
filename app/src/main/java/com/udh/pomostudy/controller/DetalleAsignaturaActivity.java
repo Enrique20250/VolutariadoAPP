@@ -150,14 +150,41 @@ public class DetalleAsignaturaActivity extends AppCompatActivity {
     private void eliminarAsignatura() {
         DatabaseHelper helper = new DatabaseHelper(this);
         SQLiteDatabase db = helper.getWritableDatabase();
-        ContentValues valores = new ContentValues();
-        valores.put("id", idAsignatura);
-        int resultado = db.delete(
-                "asignaturas",
-                "id = ?",
-                new String[]{String.valueOf(idAsignatura)}
-        );
-        db.close();
+        boolean tieneObjetivos = false;
+        int resultado = 0;
+        db.beginTransaction();
+        try {
+            Cursor cursor = db.rawQuery(
+                    "SELECT COUNT(*) FROM objetivos WHERE id_asignatura = ?",
+                    new String[]{String.valueOf(idAsignatura)}
+            );
+            if (cursor.moveToFirst()) {
+                tieneObjetivos = cursor.getInt(0) > 0;
+            }
+            cursor.close();
+            if (!tieneObjetivos) {
+                resultado = db.delete(
+                        "asignaturas",
+                        "id = ?",
+                        new String[]{String.valueOf(idAsignatura)}
+                );
+
+                if (resultado > 0) {
+                    db.setTransactionSuccessful();
+                }
+            }
+        } finally {
+            db.endTransaction();
+            db.close();
+        }
+        if (tieneObjetivos) {
+            Toast.makeText(
+                    this,
+                    "No se puede eliminar: la asignatura tiene objetivos asociados",
+                    Toast.LENGTH_LONG
+            ).show();
+            return;
+        }
         if (resultado > 0) {
             Toast.makeText(
                     this,
