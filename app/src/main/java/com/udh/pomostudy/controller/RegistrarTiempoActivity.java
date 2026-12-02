@@ -183,22 +183,47 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
         cursor.close();
         db.close();
     }
-    private void registrarTiempo(
-            int minutosReales,
-            boolean completa
-    ) {
+    private void registrarTiempo(int minutosReales, boolean completa) {
         SQLiteDatabase db = databaseHelper.getWritableDatabase();
-        Cursor cursor = db.rawQuery(
-                "SELECT finalizada FROM sesiones WHERE id = ?",
-                new String[]{String.valueOf(sesion.getId())}
-        );
-        boolean yaFinalizada = false;
-        if (cursor.moveToFirst()) {
-            yaFinalizada = cursor.getInt(0) == 1;
-        }
-        cursor.close();
-        if (yaFinalizada) {
+        boolean sesionYaFinalizada = false;
+        db.beginTransaction();
+        try {
+            ContentValues valoresSesion = new ContentValues();
+            valoresSesion.put("finalizada", 1);
+            valoresSesion.put("completa", completa ? 1 : 0);
+            valoresSesion.put("minutos_reales", minutosReales);
+            int filasActualizadas = db.update(
+                    "sesiones",
+                    valoresSesion,
+                    "id = ? AND finalizada = 0",
+                    new String[]{String.valueOf(sesion.getId())}
+            );
+            if (filasActualizadas == 0) {
+                sesionYaFinalizada = true;
+            } else {
+                db.execSQL(
+                        "UPDATE sesiones SET fecha = CURRENT_TIMESTAMP WHERE id = ?",
+                        new Object[]{sesion.getId()}
+                );
+                db.execSQL(
+                        "UPDATE objetivos " +
+                                "SET minutos_dedicados = minutos_dedicados + ? " +
+                                "WHERE id = ?",
+                        new Object[]{minutosReales, idObjetivo}
+                );
+                db.execSQL(
+                        "UPDATE asignaturas " +
+                                "SET minutos_acumulados = minutos_acumulados + ? " +
+                                "WHERE id = ?",
+                        new Object[]{minutosReales, idAsignatura}
+                );
+                db.setTransactionSuccessful();
+            }
+        } finally {
+            db.endTransaction();
             db.close();
+        }
+        if (sesionYaFinalizada) {
             Toast.makeText(
                     this,
                     R.string.msg_sesion_ya_finalizada,
@@ -207,54 +232,13 @@ public class RegistrarTiempoActivity extends AppCompatActivity {
             finish();
             return;
         }
-        db.beginTransaction();
-        try {
-            ContentValues valoresSesion = new ContentValues();
-            valoresSesion.put("finalizada", 1);
-            valoresSesion.put("completa", completa ? 1 : 0);
-            valoresSesion.put("minutos_reales", minutosReales);
-            db.update(
-                    "sesiones",
-                    valoresSesion,
-                    "id = ?",
-                    new String[]{String.valueOf(sesion.getId())}
-            );
-            db.execSQL(
-                    "UPDATE sesiones SET fecha = CURRENT_TIMESTAMP WHERE id = ?",
-                    new Object[]{sesion.getId()}
-            );
-            db.execSQL(
-                    "UPDATE objetivos " +
-                            "SET minutos_dedicados = minutos_dedicados + ? " +
-                            "WHERE id = ?",
-                    new Object[]{
-                            minutosReales,
-                            idObjetivo
-                    }
-            );
-            db.execSQL(
-                    "UPDATE asignaturas " +
-                            "SET minutos_acumulados = minutos_acumulados + ? " +
-                            "WHERE id = ?",
-                    new Object[]{
-                            minutosReales,
-                            idAsignatura
-                    }
-            );
-            db.setTransactionSuccessful();
-        } finally {
-            db.endTransaction();
-            db.close();
-        }
         sesion.finalizar(minutosReales, completa);
         Toast.makeText(
                 this,
                 getString(
                         R.string.msg_tiempo_registrado,
                         minutosReales,
-                        sesion.getObjetivo()
-                                .getAsignatura()
-                                .getNombre()
+                        sesion.getObjetivo().getAsignatura().getNombre()
                 ),
                 Toast.LENGTH_SHORT
         ).show();
