@@ -2,8 +2,8 @@ package com.udh.pomostudy.model;
 public class Asignatura {
     private final int id;
     private final String nombre;
-    private final String tipo;        // Asignatura o Proyecto
-    private final String prioridad;   // Alta, Media o Baja
+    private final String tipo;        
+    private final String prioridad;   
     private final boolean recordatorio;
     private int minutosAcumulados;
     public Asignatura(int id, String nombre, String tipo, String prioridad, boolean recordatorio) {
